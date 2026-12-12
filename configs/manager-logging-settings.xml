@@ -1,0 +1,5 @@
+<!-- Set in /var/ossec/etc/ossec.conf on the Wazuh server (manager) -->
+<jsonout_output>yes</jsonout_output>
+<alerts_log>yes</alerts_log>
+<logall>no</logall>
+<logall_json>yes</logall_json>

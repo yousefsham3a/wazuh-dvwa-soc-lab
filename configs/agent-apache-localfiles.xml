@@ -1,0 +1,10 @@
+<!-- Added to /var/ossec/etc/ossec.conf on the DVWA server (Wazuh agent) -->
+<localfile>
+  <log_format>apache</log_format>
+  <location>/var/log/apache2/access.log</location>
+</localfile>
+
+<localfile>
+  <log_format>apache</log_format>
+  <location>/var/log/apache2/error.log</location>
+</localfile>

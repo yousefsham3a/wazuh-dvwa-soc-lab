@@ -1,0 +1,30 @@
+<!-- /var/ossec/etc/rules/local_rules.xml (relevant excerpt) -->
+<group name="local,syslog,sshd,">
+
+  <!-- Pre-existing example rule; not involved in the SQL injection detection -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+  <!-- DVWA login POST monitoring -->
+  <rule id="100100" level="5">
+    <if_sid>31108</if_sid>
+    <url>/dvwa/login.php</url>
+    <protocol>POST</protocol>
+    <description>DVWA login POST request detected</description>
+    <group>web,dvwa,authentication_attempt,</group>
+  </rule>
+
+  <!-- SQL injection pattern detection -->
+  <rule id="100101" level="10">
+    <if_sid>31100</if_sid>
+    <url type="pcre2">.*%27.*OR.*%3D.*</url>
+    <protocol>GET</protocol>
+    <description>Possible SQL Injection attempt detected in DVWA</description>
+    <group>web,dvwa,sql_injection,attack,</group>
+  </rule>
+
+</group>
